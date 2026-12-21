@@ -31,6 +31,100 @@ To write a Python program that uses **Hierarchical Inheritance** to input and di
 5. Display collected information using class methods.
 
 ## Program
-Add code here
-## Sample Output
+
+```python
+class Details:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def getName(self):
+        return self.name
+
+    def getAge(self):
+        return self.age
+
+
+class Employee(Details):
+    def __init__(self, name, age, employee_id, department):
+        super().__init__(name, age)
+        self.employee_id = employee_id
+        self.department = department
+
+    def getEmployeeDetails(self):
+        print(f"Employee ID: {self.employee_id}")
+        print(f"Name: {self.getName()}")
+        print(f"Age: {self.getAge()}")
+        print(f"Department: {self.department}")
+
+
+class Patient(Details):
+    def __init__(self, name, age, patient_id, disease):
+        super().__init__(name, age)
+        self.patient_id = patient_id
+        self.disease = disease
+
+    def getPatientDetails(self):
+        print(f"Patient ID: {self.patient_id}")
+        print(f"Name: {self.getName()}")
+        print(f"Age: {self.getAge()}")
+        print(f"Disease: {self.disease}")
+
+
+print("Enter Employee Details:")
+e_name = input("Enter name: ")
+e_age = int(input("Enter age: "))
+e_id = input("Enter employee ID: ")
+e_dept = input("Enter department: ")
+
+print("\nEnter Patient Details:")
+p_name = input("Enter name: ")
+p_age = int(input("Enter age: "))
+p_id = input("Enter patient ID: ")
+p_disease = input("Enter disease: ")
+
+emp = Employee(e_name, e_age, e_id, e_dept)
+pat = Patient(p_name, p_age, p_id, p_disease)
+
+print("\nEmployee Details:")
+emp.getEmployeeDetails()
+
+print("\nPatient Details:")
+pat.getPatientDetails()
+
+```
+
+## Output
+
+```text
+Enter Employee Details:
+Enter name: Priya
+Enter age: 29
+Enter employee ID: E101
+Enter department: HR
+
+Enter Patient Details:
+Enter name: Rahul
+Enter age: 34
+Enter patient ID: P205
+Enter disease: Fever
+
+Employee Details:
+Employee ID: E101
+Name: Priya
+Age: 29
+Department: HR
+
+Patient Details:
+Patient ID: P205
+Name: Rahul
+Age: 34
+Disease: Fever
+
+```
+
+## Result
+
+A Python program demonstrating **Hierarchical Inheritance** was successfully implemented using a base class `Details` and two derived classes `Employee` and `Patient`, collecting and displaying their respective details using class methods.
+
 
